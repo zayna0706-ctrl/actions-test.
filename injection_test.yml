@@ -1,0 +1,13 @@
+name: اختبار حقن الأوامر - ضعيف
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  معالجة-الحدث:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: طباعة عنوان الإصدار (ثغرة أمنية)
+      run: echo "عنوان الإصدار الجديد هو: ${{ github.event.issue.title }}"
