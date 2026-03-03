@@ -1,0 +1,28 @@
+name: بوابة الأمان
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  فحص-الملفات-الممنوعة:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: سحب الكود
+      uses: actions/checkout@v4
+      
+    - name: التحقق من وجود passwords.txt
+      run: |
+        echo "🔍 جاري فحص وجود ملفات ممنوعة..."
+        if [ -f "passwords.txt" ]; then
+          echo "❌ خطأ: تم العثور على ملف passwords.txt الممنوع!"
+          echo "🚫 هذه مخالفة للسياسة الأمنية. يتم إيقاف التنفيذ."
+          exit 1
+        else
+          echo "✅ لا يوجد ملفات ممنوعة. البوابة آمنة."
+          exit 0
+        fi
+    
+    - name: هذه الخطوة لن تنفذ إذا فشل الفحص
+      run: echo "✅ تم اجتياز بوابة الأمان بنجاح - متابعة التنفيذ..."
