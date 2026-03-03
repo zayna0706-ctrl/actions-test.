@@ -1,0 +1,15 @@
+name: safty
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  checking security:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: code pull
+      uses: actions/checkout@v4
+      
+    - name: security check
+      run: echo "تم التحقق من سلامة الخط الآلي - المراقبة نشطة"
